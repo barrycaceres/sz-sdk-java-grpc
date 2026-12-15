@@ -4,7 +4,7 @@
 
 ARG IMAGE_BUILDER=debian:13.2-slim@sha256:18764e98673c3baf1a6f8d960b5b5a1ec69092049522abac4e24a7726425b016
 #ARG IMAGE_FINAL=senzing/senzingsdk-tools:4.1.0@sha256:89a7285056f820ca56048527c4df022e0e4db407e13dcc0d2f321e69f76d5b9c
-ARG IMAGE_FINAL=senzing/senzingsdk-runtime:4.2.0@sha256:072ff062d9d3ee224e68848e8a37b9f4d6db9ada016fdd0313c3a5bd946df8b9
+ARG IMAGE_FINAL=senzing/senzingsdk-runtime:4.5.0@sha256:1d00662834b4fe88fcdc924cf0edbfd9351bbc3ab4b229673894b5eb2a93da06
 
 # -----------------------------------------------------------------------------
 # Stage: senzingsdk_runtime
