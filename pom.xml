@@ -671,33 +671,39 @@ public final class Sz$1Grpc {]]></value>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-javadoc-plugin</artifactId>
         <version>3.12.0</version>
+        <!-- Plugin level, not execution level: configuration inside an
+             <execution> applies only to that execution. The javadoc
+             workflow runs "mvn javadoc:javadoc", which executes as
+             default-cli and would not see these exclusions, so javadoc
+             processed the generated gRPC stubs and failed on their
+             missing @param tags. -->
+        <configuration>
+          <links>
+            <link>https://grpc.github.io/grpc-java/javadoc/</link>
+            <link>https://garage.senzing.com/sz-sdk-java/</link>
+          </links>
+          <excludePackageNames>
+            com.senzing.sdk.grpc.proto
+          </excludePackageNames>
+          <sourceFileExcludes>
+            <exclude>**/SzConfigGrpc.java</exclude>
+            <exclude>**/SzConfigManagerGrpc.java</exclude>
+            <exclude>**/SzProductGrpc.java</exclude>
+            <exclude>**/SzDiagnosticGrpc.java</exclude>
+            <exclude>**/SzEngineGrpc.java</exclude>
+            <exclude>**/SzConfigProto.java</exclude>
+            <exclude>**/SzConfigManagerProto.java</exclude>
+            <exclude>**/SzProductProto.java</exclude>
+            <exclude>**/SzDiagnosticProto.java</exclude>
+            <exclude>**/SzEngineProto.java</exclude>
+          </sourceFileExcludes>
+        </configuration>
         <executions>
           <execution>
             <id>attach-javadocs</id>
             <goals>
               <goal>jar</goal>
             </goals>
-            <configuration>
-              <links>
-                <link>https://grpc.github.io/grpc-java/javadoc/</link>
-                <link>https://garage.senzing.com/sz-sdk-java/</link>
-              </links>
-              <excludePackageNames>
-                com.senzing.sdk.grpc.proto
-              </excludePackageNames>
-              <sourceFileExcludes>
-                <exclude>**/SzConfigGrpc.java</exclude>
-                <exclude>**/SzConfigManagerGrpc.java</exclude>
-                <exclude>**/SzProductGrpc.java</exclude>
-                <exclude>**/SzDiagnosticGrpc.java</exclude>
-                <exclude>**/SzEngineGrpc.java</exclude>
-                <exclude>**/SzConfigProto.java</exclude>
-                <exclude>**/SzConfigManagerProto.java</exclude>
-                <exclude>**/SzProductProto.java</exclude>
-                <exclude>**/SzDiagnosticProto.java</exclude>
-                <exclude>**/SzEngineProto.java</exclude>
-              </sourceFileExcludes>
-            </configuration>
           </execution>
         </executions>
       </plugin>
