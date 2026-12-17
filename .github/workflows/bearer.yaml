@@ -22,7 +22,7 @@ jobs:
         uses: actions/create-github-app-token@v3.4.0
         with:
           client-id: ${{ secrets.SENZING_GITHUB_SUBMODULE_READ_APP_ID }}
-          owner: ${{ github.repository_owner }} # zizmor: ignore[github-app]
+          owner: senzing-garage # zizmor: ignore[github-app]
           private-key: ${{ secrets.SENZING_GITHUB_SUBMODULE_READ_APP_KEY }}
           permission-contents: read
 
