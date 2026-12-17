@@ -30,6 +30,7 @@ jobs:
     runs-on: macos-latest
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         java-distribution: ["temurin"]
         java-version: ["17", "21"]
@@ -41,7 +42,7 @@ jobs:
         uses: actions/create-github-app-token@v3.4.0
         with:
           client-id: ${{ secrets.SENZING_GITHUB_SUBMODULE_READ_APP_ID }}
-          owner: ${{ github.repository_owner }} # zizmor: ignore[github-app]
+          owner: senzing-garage # zizmor: ignore[github-app]
           private-key: ${{ secrets.SENZING_GITHUB_SUBMODULE_READ_APP_KEY }}
           permission-contents: read
 
@@ -108,12 +109,3 @@ jobs:
         with:
           script: |
             core.setFailed('Overall coverage is less than 20%!')
-
-      - name: Notify Slack on failure
-        if: (failure() || cancelled()) && (github.ref_name == github.event.repository.default_branch || github.event_name == 'schedule')
-        uses: senzing-factory/build-resources/slack-failure-notification@v4
-        with:
-          job-status: ${{ job.status }}
-          slack-channel: ${{ secrets.SLACK_CHANNEL }}
-          slack-bot-token: ${{ secrets.SLACK_BOT_TOKEN }}
-          additional-info: "SDK: ${{ matrix.senzingsdk-version }} | Java: ${{ matrix.java-version }}"

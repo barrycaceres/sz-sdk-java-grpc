@@ -28,7 +28,7 @@ jobs:
         uses: actions/create-github-app-token@v3.4.0
         with:
           client-id: ${{ secrets.SENZING_GITHUB_SUBMODULE_READ_APP_ID }}
-          owner: ${{ github.repository_owner }} # zizmor: ignore[github-app]
+          owner: senzing-garage # zizmor: ignore[github-app]
           private-key: ${{ secrets.SENZING_GITHUB_SUBMODULE_READ_APP_KEY }}
           permission-contents: read
 
@@ -49,11 +49,3 @@ jobs:
           sign-image: true
           skip-checkout: true
           username: ${{ secrets.DOCKERHUB_USERNAME }}
-
-      - name: Notify Slack on failure
-        if: failure() || cancelled()
-        uses: senzing-factory/build-resources/slack-failure-notification@v4
-        with:
-          job-status: ${{ job.status }}
-          slack-channel: ${{ secrets.SLACK_CHANNEL }}
-          slack-bot-token: ${{ secrets.SLACK_BOT_TOKEN }}

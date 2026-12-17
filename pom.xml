@@ -7,23 +7,13 @@
   <version>1.0.2</version>
   <name>Senzing Java GRPC SDK</name>
   <description>The Java GRPC Client SDK for Senzing.  This requires a compatible GRPC server at runtime.</description>
-  <url>http://github.com/senzing-garage/sz-sdk-java-grpc</url>
+  <url>https://github.com/barrycaceres/sz-sdk-java-grpc</url>
   <licenses>
     <license>
       <name>The Apache License, Version 2.0</name>
       <url>http://www.apache.org/licenses/LICENSE-2.0</url>
     </license>
   </licenses>
-  <distributionManagement>
-    <snapshotRepository>
-      <id>ossrh</id>
-      <url>https://s01.oss.sonatype.org/content/repositories/snapshots</url>
-    </snapshotRepository>
-    <repository>
-      <id>ossrh</id>
-      <url>https://s01.oss.sonatype.org/service/local/staging/deploy/maven2/</url>
-    </repository>
-  </distributionManagement>
   <developers>
     <developer>
       <name>Barry M. Caceres</name>
@@ -33,9 +23,9 @@
     </developer>
   </developers>
   <scm>
-    <connection>scm:git:git://github.com/senzing-garage/sz-sdk-java-grpc.git</connection>
-    <developerConnection>scm:git:ssh://github.com:senzing-garage/sz-sdk-java-grpc.git</developerConnection>
-    <url>http://github.com/senzing-garage/sz-sdk-java-grpc/tree/main</url>
+    <connection>scm:git:git://github.com/barrycaceres/sz-sdk-java-grpc.git</connection>
+    <developerConnection>scm:git:ssh://github.com:barrycaceres/sz-sdk-java-grpc.git</developerConnection>
+    <url>https://github.com/barrycaceres/sz-sdk-java-grpc/tree/main</url>
   </scm>
   <properties>
     <gpg.skip>true</gpg.skip> <!-- skip GPG unless release profile -->
@@ -734,6 +724,7 @@ public final class Sz$1Grpc {]]></value>
           <publishingServerId>central</publishingServerId>
           <autoPublish>true</autoPublish>
           <waitUntil>published</waitUntil>
+          <waitMaxTime>7200</waitMaxTime>
         </configuration>
       </plugin>
 
