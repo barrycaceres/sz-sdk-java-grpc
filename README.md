@@ -20,7 +20,8 @@ This project provides two ways to use Senzing over gRPC:
 
 ### Standalone Server
 
-Run the shaded server JAR:
+Run the shaded server JAR, either one you built or one downloaded from a
+[GitHub release](https://github.com/barrycaceres/sz-sdk-java-grpc/releases):
 
 ```bash
 java -jar target/sz-sdk-grpc-server.jar \
@@ -99,3 +100,15 @@ The build produces two JARs:
 
 - `sz-sdk-grpc.jar` — Client library only (default Maven artifact)
 - `sz-sdk-grpc-server.jar` — Standalone server with all dependencies (shaded)
+
+Only the client library is published to Maven Central. The server JAR is
+attached to each [GitHub release](https://github.com/barrycaceres/sz-sdk-java-grpc/releases)
+from 1.0.3 onward, so you can download one instead of building it.
+
+Through 1.0.2 the server JAR was also published to Maven Central under a
+`server` classifier. It no longer is. It bundles its dependencies without
+relocating them, so depending on it added a second copy of Netty, Armeria,
+Guava, the AWS SDK and SQLite to your classpath. If you depend on
+`com.senzing:sz-sdk-grpc:server`, switch to running the JAR from the
+release instead; the published 1.0.2 and earlier artifacts remain on
+Central.
