@@ -5,6 +5,62 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog], [markdownlint],
 and this project adheres to [Semantic Versioning].
 
+## [1.0.3] - 2026-12-18
+
+### Changes/Additions/Fixes in version 1.0.3
+
+No API changes. This release rolls dependencies forward after the move of
+the Senzing Java repositories out of `senzing-garage`, and changes where
+the standalone server JAR is distributed from.
+
+#### The server JAR is no longer published to Maven Central
+
+`sz-sdk-grpc-<version>-server.jar` was attached to the Maven Central
+deployment under a `server` classifier by a `build-helper:attach-artifact`
+execution. That execution is removed.
+
+It is a shaded JAR with no package relocation, so consuming it as a Maven
+dependency added a second copy of Netty, Armeria, Guava, the AWS SDK and
+SQLite to the consumer's classpath. It is also large: at 1.0.2 it was
+80.6MB, about 90% of everything published to Maven Central under
+`com.senzing` in December 2026, while Senzing's own code is roughly 2.5%
+of its uncompressed contents.
+
+**The JAR itself is not going away.** It is now attached to each GitHub
+release, so it can be downloaded rather than built. The client library
+`sz-sdk-grpc.jar` is unaffected and is still published to Maven Central as
+the default artifact.
+
+If you declare `com.senzing:sz-sdk-grpc` with the `server` classifier,
+switch to running the JAR from the release. Artifacts published at 1.0.2
+and earlier remain on Maven Central.
+
+#### Release process
+
+- `RELEASING.md` documents the release sequence, including the
+  `gh release upload` step that attaches the server JAR built by the
+  release deploy.
+- A new `attach-server-jar` workflow acts as a backstop: on a published
+  release it checks for a `*-server.jar` asset and, only if none is
+  present, rebuilds from the tag and uploads one.
+
+#### Dependency updates
+
+- `com.senzing/senzing-commons` 4.0.4 to 4.0.7.
+- `com.senzing/sz-sdk-auto` 1.1.1 to 1.1.2.
+- `com.senzing/data-mart-replicator` 2.1.0 to 2.2.0.
+- `io.netty/netty-bom` 4.2.20.Final to 4.2.22.Final.
+- `build-helper-maven-plugin` 3.6.2 to 3.9.0.
+- `exec-maven-plugin` 3.6.4 to 3.8.0.
+
+#### Fixed
+
+- The `com.senzing/sz-sdk` version range was `[4.4.0,4.9999999.9999999]`,
+  one digit short in each position compared with the
+  `[4.4.0,4.99999999.99999999]` used by `sz-sdk-java-auto` and
+  `data-mart-replicator`. The ranges now match across the three
+  repositories.
+
 ## [1.0.2] - 2026-12-09
 
 ### Changes/Additions/Fixes in version 1.0.2
@@ -77,8 +133,8 @@ shared Java coding standards. No API changes.
   the submodule need these changes to build and pass against current
   Senzing releases:
   - The modernized JNI layer (`Modernize JNI layer (native
-    error-mapping cutover) (#356)` and `feat(core): move exception
-    code→class mapping into the native layer (#361)`). The 4.3.0 test
+error-mapping cutover) (#356)` and `feat(core): move exception
+code→class mapping into the native layer (#361)`). The 4.3.0 test
     code no longer compiles against the `staging-v4` native library.
   - `macOS test-JVM libzip fix + GDEV-4364 redo-test compat (#375)`.
     GDEV-4364 makes the engine enqueue a `REPAIR_ENTITY` redo when
@@ -88,13 +144,13 @@ shared Java coding standards. No API changes.
     first.
   - `Update test install check for Senzing 4.5.0 config files (#400)`
     and `Stop requiring defaultGNRCP.config in the test install check
-    (#418)`. Senzing 4.5.0 compiles `cfgVariant.json` into `libSz` and
+(#418)`. Senzing 4.5.0 compiles `cfgVariant.json` into `libSz` and
     no longer installs it, so the shared test harness's
     `InstallLocations` check failed every test class with
     `InvalidInstallationException`; it now checks only for config
     files that 4.5.0 still installs.
   - `Adopt java-coding-standards 0.8.0 and fix javadoc snippet markup
-    (#420)`, along with the submodule's own dependency updates and
+(#420)`, along with the submodule's own dependency updates and
     `SzCoreEnvironment` locking fixes.
 - Loosened the `RUNTIME_SENZING_VERSION` static-block strip regex in
   the `copy-install-utilities` maven-replacer-plugin execution
