@@ -49,28 +49,42 @@ published` line.
    git push origin X.Y.Z
    ```
 
-5. **Create the GitHub release.** The body is one line pointing at the
-   changelog; the detail belongs in `CHANGELOG.md`, not here. The anchor
-   derives from the changelog heading, so `## [1.0.3] - 2026-12-18` becomes
-   `#103---2026-12-18`.
+5. **Create the GitHub release as a draft, with the server jar attached.**
+   The body is one line pointing at the changelog; the detail belongs in
+   `CHANGELOG.md`, not here. The anchor derives from the changelog heading,
+   so `## [1.2.3] - 2026-12-18` becomes `#123---2026-12-18`.
+
+   Step 3 already built the jar into `target/`.
 
    ```console
-   gh release create X.Y.Z --title X.Y.Z \
-     --notes "See [CHANGELOG.md](https://github.com/barrycaceres/sz-sdk-java-grpc/blob/main/CHANGELOG.md#ANCHOR)"
+   gh release create X.Y.Z --draft --title X.Y.Z \
+     --notes "See [CHANGELOG.md](https://github.com/barrycaceres/sz-sdk-java-grpc/blob/main/CHANGELOG.md#ANCHOR)" \
+     target/sz-sdk-grpc-server.jar
    ```
 
-6. **Attach the server jar.** Step 3 already built it into `target/`.
+6. **Publish the draft.**
 
    ```console
-   gh release upload X.Y.Z target/sz-sdk-grpc-server.jar
+   gh release edit X.Y.Z --draft=false
    ```
 
-   This jar is deliberately **not** published to Maven Central. Through
+   **Create the release as a draft and publish it afterwards, rather than
+   publishing it directly and uploading the jar as a second step.** The
+   `release: published` event fires the moment a release is published. If
+   the jar is still uploading at that point, the `attach-server-jar`
+   workflow sees a release with no `*-server.jar` asset, concludes one is
+   missing, and spends several minutes rebuilding it -- then overwrites the
+   jar that was just deployed with a freshly built one. Drafting first
+   closes that window: the asset is attached before the event fires, so the
+   backstop correctly does nothing. This is not hypothetical; it happened
+   on the 2.2.0 release of `data-mart-replicator`.
+
+   The jar is deliberately **not** published to Maven Central. Through
    1.0.2 it was, attached with a `server` classifier by a
    `build-helper:attach-artifact` execution; that execution was removed in
    1.0.3. It bundles its dependencies without relocating them, so as a
    Maven dependency it dropped a second copy of Netty, Armeria, Guava, the
-   AWS SDK and sqlite onto a consumer's classpath. It was also 80.6MB --
+   AWS SDK and SQLite onto a consumer's classpath. It was also 80.6MB --
    roughly 90% of everything the organization published to Central in
    December 2026, against a monthly size limit of 80MB, while Senzing's own
    code is about 2.5% of its uncompressed contents. The GitHub release is
@@ -80,11 +94,10 @@ published` line.
    `eval-tool-server`, archived 2026-07-21 and pinned to 1.0.0, which stays
    on Central.
 
-   If this step is skipped, the `attach-server-jar` workflow notices a
-   published release with no `*-server.jar` asset and builds and uploads one.
-   That backstop is there for the case where a release is cut from the web
-   UI or the upload fails; it is not the intended path, because it rebuilds
-   the jar rather than shipping the one that was just tested and deployed.
+   The `attach-server-jar` workflow remains a backstop for a release cut
+   from the web UI, or an upload that failed. It is not the intended path,
+   because it rebuilds the jar rather than shipping the one that was built,
+   tested and deployed.
 
 ## The private submodule
 
