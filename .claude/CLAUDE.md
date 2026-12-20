@@ -86,7 +86,10 @@ The build produces two artifacts:
 - `sz-sdk-grpc.jar` - Client library only (default Maven artifact)
 - `sz-sdk-grpc-server.jar` - Standalone server with all dependencies (shaded)
 
-Both are created automatically during `mvn package`.
+Both are created automatically during `mvn package`. Only the client
+JAR (with its sources and javadoc JARs) is deployed to Maven Central;
+since 1.0.3 the server JAR is attached to the GitHub release instead.
+See `RELEASING.md`.
 
 ## Code Architecture
 
@@ -271,6 +274,22 @@ Key server options (from `SzGrpcServerOption`):
 - `sz-sdk-proto/` - Proto definitions (shared across language implementations)
 - Tests use `target/java-wrapper/bin/java-wrapper.bat` - a generated wrapper that sets up Senzing native library paths
 - Demo code in `src/demo/java/` is included in test classpath for Javadoc snippets (Java 18+)
+
+## Repository Home and Releasing
+
+- This repository lives at `barrycaceres/sz-sdk-java-grpc` (transferred
+  out of `senzing-garage` in December 2026). Use that owner for `gh`
+  commands, links and release notes.
+- The submodules (`sz-sdk-java`, which is private, `sz-sdk-proto` and
+  `.java-coding-standards`) still live in `senzing-garage`. The
+  workflows mint a GitHub App token for the private submodule with the
+  owner set to `senzing-garage` explicitly; do not change it back to
+  `github.repository_owner`.
+- Releases are cut by hand from a clean `main`. **Follow `RELEASING.md`
+  step by step** — in particular: warm the GPG agent in the foreground
+  first, deploy to Maven Central before tagging, use a signed annotated
+  tag, and create the GitHub release as a draft with
+  `target/sz-sdk-grpc-server.jar` attached before publishing it.
 
 ## Maven Profiles
 
