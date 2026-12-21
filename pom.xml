@@ -30,7 +30,7 @@
   <properties>
     <gpg.skip>true</gpg.skip> <!-- skip GPG unless release profile -->
     <maven.compiler.release>17</maven.compiler.release>
-    <grpc.version>1.85.1</grpc.version><!-- CURRENT_GRPC_VERSION -->
+    <grpc.version>1.86.0</grpc.version><!-- CURRENT_GRPC_VERSION -->
     <protobuf.version>4.36.2</protobuf.version>
     <protoc.version>4.35.0</protoc.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
